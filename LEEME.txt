@@ -1,0 +1,24 @@
+FESTIVAL PIXEL BETA 0.26 — PROYECTO ANDROID
+
+CONTENIDO
+- Juego web actualizado a BETA 0.26.
+- Pantalla de entrada con el logotipo/nombre Festival Pixel y disco de vinilo de fondo.
+- Proyecto preparado para empaquetarse como aplicación Android mediante Capacitor.
+
+IMPORTANTE
+Este ZIP es el PROYECTO FUENTE para generar el APK; no es un APK ya compilado.
+La compilación requiere una computadora con Node.js, Android Studio y Android SDK.
+
+PASOS PARA GENERAR EL APK
+1. Descomprime este ZIP.
+2. Abre una terminal dentro de la carpeta FestivalPixel_Android.
+3. Ejecuta: npm install
+4. Ejecuta: npx cap add android
+   (Si ya existe la carpeta android, omite este paso.)
+5. Ejecuta: npx cap sync android
+6. Ejecuta: npx cap open android
+7. En Android Studio selecciona Build > Build Bundle(s) / APK(s) > Build APK(s).
+8. Al terminar, Android Studio mostrará la ubicación del APK generado.
+
+NOTA SOBRE LA PANTALLA BLANCA
+Este proyecto incluye el HTML BETA 0.26 como www/index.html. Si el APK anterior mostraba una pantalla blanca, compila una APK nueva con este proyecto. No afirmamos que la APK esté probada: la compilación y prueba en dispositivo deben hacerse en Android Studio.
