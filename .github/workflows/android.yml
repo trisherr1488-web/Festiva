@@ -1,0 +1,64 @@
+
+name: Festival Pixel Android APK
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Download repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Extract Festival Pixel
+        run: |
+          mkdir -p project
+          unzip -o FestivalPixel_Android.zip -d project
+
+      - name: Locate project
+        run: |
+          find project -name package.json
+          find project -name capacitor.config.ts
+
+      - name: Install dependencies
+        run: |
+          cd project/FestivalPixel_Android
+          npm install
+
+      - name: Add Android platform
+        run: |
+          cd project/FestivalPixel_Android
+          if [ ! -d android ]; then
+            npx cap add android
+          fi
+
+      - name: Synchronize Android
+        run: |
+          cd project/FestivalPixel_Android
+          npx cap sync android
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Build APK
+        run: |
+          cd project/FestivalPixel_Android/android
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: Festival-Pixel-BETA-0.26-APK
+          path: project/FestivalPixel_Android/android/app/build/outputs/apk/debug/app-debug.apk
